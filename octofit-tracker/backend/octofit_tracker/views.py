@@ -27,10 +27,10 @@ class LeaderboardViewSet(viewsets.ModelViewSet):
 
 @api_view(['GET'])
 def api_root(request, format=None):
-	return Response({
-		'teams': reverse('team-list', request=request, format=format),
-		'users': reverse('user-list', request=request, format=format),
-		'activities': reverse('activity-list', request=request, format=format),
-		'workouts': reverse('workout-list', request=request, format=format),
-		'leaderboards': reverse('leaderboard-list', request=request, format=format),
-	})
+    return Response({
+        'teams': reverse('api:team-list', request=request, format=format),
+        'users': reverse('api:user-list', request=request, format=format),
+        'activities': reverse('api:activity-list', request=request, format=format),
+        'workouts': reverse('api:workout-list', request=request, format=format),
+        'leaderboards': reverse('api:leaderboard-list', request=request, format=format),
+    })
